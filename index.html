@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Research — Agentic Sciences</title>
+<style>
+:root {
+  --bg:#ffffff;--card:#fafafa;--border:#e5e5e5;
+  --text:#1a1a1a;--muted:#666;--accent:#000;
+  --green:#059669;--red:#dc2626;--blue:#2563eb;--yellow:#d97706;--purple:#7c3aed;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+.hero{padding:80px 0 50px;border-bottom:1px solid var(--border)}
+.hero h1{font-size:2.4rem;font-weight:700;letter-spacing:-0.03em;margin-bottom:8px}
+.hero .subtitle{font-size:1.05rem;color:var(--muted);max-width:700px;margin-bottom:20px}
+.tag{display:inline-block;padding:3px 10px;border-radius:4px;font-size:.72rem;font-weight:600;margin:3px 4px 3px 0;letter-spacing:.02em;text-transform:uppercase}
+.tag-dark{background:#1a1a1a;color:#fff}
+.tag-outline{background:transparent;color:var(--muted);border:1px solid var(--border)}
+
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:10}
+.nav a{padding:6px 14px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:all .15s}
+.nav a:hover{color:var(--text);background:#f5f5f5}
+
+section{padding:48px 0}
+section h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.section-desc{color:var(--muted);font-size:.9rem;margin-bottom:28px}
+.divider{height:1px;background:var(--border)}
+
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid-4,.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px}
+.card:hover{border-color:#ccc}
+.card h3{font-size:.95rem;font-weight:600;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.82rem;line-height:1.5}
+.stat{font-size:2.2rem;font-weight:700;letter-spacing:-.03em}
+.stat-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:.82rem}
+th{font-weight:600;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+
+.arxiv-id{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--blue);background:rgba(37,99,235,.06);padding:2px 6px;border-radius:3px}
+.phase{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.7rem;font-weight:600}
+.phase-1{background:rgba(5,150,105,.1);color:var(--green)}
+.phase-2{background:rgba(37,99,235,.1);color:var(--blue)}
+.phase-3{background:rgba(124,58,237,.1);color:var(--purple)}
+
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+  <h1>AI Agent Efficiency Research</h1>
+  <p class="subtitle">A systematic survey and implementation roadmap for building more efficient, self-improving autonomous agents. 25+ papers analyzed, 3 implementation phases designed.</p>
+  <div>
+    <span class="tag tag-dark">Agent Architecture</span>
+    <span class="tag tag-dark">Memory Systems</span>
+    <span class="tag tag-dark">Tool Optimization</span>
+    <span class="tag tag-outline">arXiv 2024–2026</span>
+    <span class="tag tag-outline">OpenClaw</span>
+    <span class="tag tag-outline">LLM Agents</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="#overview">Overview</a>
+  <a href="#memory">Memory</a>
+  <a href="#tools">Tools</a>
+  <a href="#self-healing">Self-Healing</a>
+  <a href="#routing">Routing</a>
+  <a href="#prompts">Prompts</a>
+  <a href="#frameworks">Frameworks</a>
+  <a href="#roadmap">Roadmap</a>
+</nav>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h2>Research Overview</h2>
+  <p class="section-desc">Comprehensive survey of 25+ papers and systems on improving AI agent efficiency, covering memory management, tool use optimization, self-healing architectures, cost-efficient routing, and prompt optimization.</p>
+  <div class="grid-4">
+    <div class="card"><div class="stat">25+</div><div class="stat-label">Papers Surveyed</div></div>
+    <div class="card"><div class="stat">5</div><div class="stat-label">Research Domains</div></div>
+    <div class="card"><div class="stat">28.4%</div><div class="stat-label">Cost Reduction (Efficient Agents)</div></div>
+    <div class="card"><div class="stat">11.9%</div><div class="stat-label">LLM Call Reduction (AWO)</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MEMORY -->
+<section id="memory">
+  <h2>1. Agent Memory Systems</h2>
+  <p class="section-desc">From flat file storage to hierarchical semantic memory with active compression. The evolution: Storage → Reflection → Experience.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3>Memory Evolution Framework</h3>
+    <table>
+      <tr><th>Stage</th><th>Mechanism</th><th>Our Implementation</th><th>Status</th></tr>
+      <tr><td><strong>Storage</strong></td><td>Raw trajectory preservation</td><td>memory/YYYY-MM-DD.md daily logs</td><td style="color:var(--green)">✅ Active</td></tr>
+      <tr><td><strong>Reflection</strong></td><td>Trajectory refinement & distillation</td><td>MEMORY.md curated long-term memory</td><td style="color:var(--yellow)">⚠️ Manual</td></tr>
+      <tr><td><strong>Experience</strong></td><td>Cross-trajectory abstraction</td><td>—</td><td style="color:var(--red)">❌ Not implemented</td></tr>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Active Context Compression (Focus)</h3>
+      <p><span class="arxiv-id">arXiv:2601.07190</span></p>
+      <p style="margin-top:8px">Agent autonomously consolidates key learnings into persistent "Knowledge" block and prunes raw interaction history. Explicit <code>start_focus</code> / <code>complete_focus</code> tool calls.</p>
+      <p style="margin-top:8px"><strong>Practical impact:</strong> Reduces context window usage by ~40%, maintaining performance on long-horizon tasks.</p>
+    </div>
+    <div class="card">
+      <h3>xMemory: Beyond RAG</h3>
+      <p><span class="arxiv-id">arXiv:2602.02007</span></p>
+      <p style="margin-top:8px">Decouples memories into semantic components with hierarchical organization. Retrieves compact theme set, expands to raw messages only when necessary.</p>
+      <p style="margin-top:8px"><strong>Practical impact:</strong> More targeted retrieval with less redundancy than flat RAG systems.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Our Memory System Stats</h3>
+    <table>
+      <tr><th>Metric</th><th>Value</th></tr>
+      <tr><td>Daily log files</td><td>26 files</td></tr>
+      <tr><td>Total daily storage</td><td>229 KB</td></tr>
+      <tr><td>Long-term memory (MEMORY.md)</td><td>0.95 KB</td></tr>
+      <tr><td>Compression ratio</td><td>0.4% (needs improvement)</td></tr>
+      <tr><td>Files older than 7 days</td><td>18 files, 451 key events</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <h2>2. Tool Use Optimization</h2>
+  <p class="section-desc">Reduce redundant tool calls through caching, meta-tool compilation, graph-based tool selection, and parallel execution.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Agent Workflow Optimization (AWO)</h3>
+      <p><span class="arxiv-id">arXiv:2601.22037</span> · EPFL 2026</p>
+      <p style="margin-top:8px">Identifies repetitive tool-call sequences and compiles them into deterministic "meta-tools" that bypass intermediate LLM reasoning. Post-hoc optimization — no fine-tuning needed.</p>
+      <p style="margin-top:8px"><strong>Results:</strong> 11.9% reduction in LLM calls, +4.2pp task success rate.</p>
+    </div>
+    <div class="card">
+      <h3>AutoTool: Graph-based Selection</h3>
+      <p><span class="arxiv-id">arXiv:2511.14650</span></p>
+      <p style="margin-top:8px">Exploits "tool usage inertia" — tool invocations follow predictable sequential patterns. Builds directed graph from historical trajectories for efficient tool prediction.</p>
+      <p style="margin-top:8px"><strong>Results:</strong> Reduces tool selection latency by skipping LLM inference for high-confidence transitions.</p>
+    </div>
+    <div class="card">
+      <h3>ToolCaching</h3>
+      <p><span class="arxiv-id">arXiv:2601.15335</span></p>
+      <p style="margin-top:8px">Adaptive caching for idempotent tool calls. Semantic hash of inputs + adaptive admission/eviction policies. Eliminates redundant API calls.</p>
+      <p style="margin-top:8px"><strong>Our implementation:</strong> <code>agent_tool_cache.py</code> — LRU cache with TTL, semantic hashing, hit rate monitoring.</p>
+    </div>
+    <div class="card">
+      <h3>GAP: Parallel Tool Execution</h3>
+      <p><span class="arxiv-id">arXiv:2510.25320</span></p>
+      <p style="margin-top:8px">Decomposes tasks into dependency-aware sub-task graphs. Autonomously determines which tools can execute in parallel vs. sequentially.</p>
+      <p style="margin-top:8px"><strong>Our pattern:</strong> Manual parallelism (3 concurrent tushare downloads); could be automated.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SELF-HEALING -->
+<section id="self-healing">
+  <h2>3. Self-Healing & Error Recovery</h2>
+  <p class="section-desc">Agents that diagnose their own failures, generate fixes, and improve through structured reflection loops.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>VIGIL: Reflective Runtime</h3>
+      <p><span class="arxiv-id">arXiv:2512.07094</span></p>
+      <p style="margin-top:8px">Meta-agent monitors primary agent's behavioral logs. Appraises events into structured representations. Generates guarded prompt updates and code proposals for self-repair.</p>
+    </div>
+    <div class="card">
+      <h3>ReflAct: Goal-State Reflection</h3>
+      <p><span class="arxiv-id">arXiv (2025)</span></p>
+      <p style="margin-top:8px">Replaces reasoning-action with reflective thought. At each step, evaluates trajectory against long-term objective before acting. Detects deviations early.</p>
+    </div>
+    <div class="card">
+      <h3>Self-Healing Code</h3>
+      <p>Multi-Agent Pattern</p>
+      <p style="margin-top:8px">Separate "writer" and "fixer" agents with OODA loop. Writer generates code, fixer critiques and corrects. Reduces hallucinations and implements automatic error recovery.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROUTING -->
+<section id="routing">
+  <h2>4. Cost-Efficient Model Routing</h2>
+  <p class="section-desc">Use the cheapest model that can handle each task. Route complex work to expensive models, simple work to efficient ones.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>AdaptiveLLM: CoT Length Routing</h3>
+      <p><span class="arxiv-id">arXiv:2506.10525</span></p>
+      <p style="margin-top:8px">Estimates task difficulty by generating a Chain-of-Thought plan with a cheap model, measuring its length. Short CoT → cheap model. Long CoT → expensive model.</p>
+      <p style="margin-top:8px"><strong>Applicable:</strong> Claude Haiku for file listing, Opus for complex analysis.</p>
+    </div>
+    <div class="card">
+      <h3>Efficient Agents Framework</h3>
+      <p>arXiv 2025</p>
+      <p style="margin-top:8px">First systematic study of efficiency-effectiveness trade-off. Optimizes agent complexity to task requirements while retaining performance.</p>
+      <p style="margin-top:8px"><strong>Result:</strong> 28.4% improvement in cost-of-pass metric.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Model Routing Strategy for ComeWealth</h3>
+    <table>
+      <tr><th>Task Type</th><th>Current Model</th><th>Optimal Model</th><th>Savings</th></tr>
+      <tr><td>File listing, simple reads</td><td>Claude Opus</td><td>Claude Haiku / Script</td><td>~95%</td></tr>
+      <tr><td>Data download monitoring</td><td>Claude Opus</td><td>Cron script (no LLM)</td><td>~100%</td></tr>
+      <tr><td>Web search + summarize</td><td>Claude Opus</td><td>Gemini Flash</td><td>~80%</td></tr>
+      <tr><td>Complex analysis + writing</td><td>Claude Opus</td><td>Claude Opus ✓</td><td>0%</td></tr>
+      <tr><td>Code generation</td><td>Claude Opus</td><td>Claude Sonnet</td><td>~60%</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROMPTS -->
+<section id="prompts">
+  <h2>5. Prompt Optimization</h2>
+  <p class="section-desc">Automatic prompt engineering through gradient-descent-like optimization and structured search over prompt component spaces.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>RePrompt</h3>
+      <p><span class="arxiv-id">arXiv:2406.11132</span></p>
+      <p style="margin-top:8px">"Gradient descent" for step-by-step prompt instructions. Uses intermediate feedback from agent interactions to refine prompts without a final solution checker.</p>
+    </div>
+    <div class="card">
+      <h3>AutoPDL</h3>
+      <p><span class="arxiv-id">arXiv:2504.04365</span></p>
+      <p style="margin-top:8px">Frames prompt optimization as AutoML over combinatorial space of prompting patterns and demonstrations. Uses successive halving for efficient search.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FRAMEWORKS -->
+<section id="frameworks">
+  <h2>6. Multi-Agent Frameworks (2026)</h2>
+  <p class="section-desc">Production-grade frameworks for orchestrating multiple specialized agents.</p>
+
+  <div class="card">
+    <table>
+      <tr><th>Framework</th><th>Architecture</th><th>State Management</th><th>Best For</th></tr>
+      <tr><td><strong>LangGraph</strong></td><td>Graph-based state machines</td><td>Checkpointed</td><td>Complex workflows, human-in-loop</td></tr>
+      <tr><td><strong>CrewAI</strong></td><td>Role-based teams</td><td>Ephemeral</td><td>Quick setup, defined roles</td></tr>
+      <tr><td><strong>OpenAI Agents SDK</strong></td><td>Swarm (handoffs)</td><td>Event-sourced</td><td>Guardrails, tracing, production</td></tr>
+      <tr><td><strong>Google ADK</strong></td><td>Event-sourced</td><td>Persistent</td><td>Multi-modal, Gemini ecosystem</td></tr>
+      <tr><td><strong>AutoGen</strong></td><td>Conversation-based</td><td>Memory</td><td>Flexible group chat patterns</td></tr>
+      <tr><td><strong>OpenClaw</strong></td><td>Session-based + sub-agents</td><td>File-based memory</td><td>Personal agents, multi-channel</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <h2>Implementation Roadmap</h2>
+  <p class="section-desc">Three-phase plan to improve ComeWealth agent efficiency, based on research findings.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3><span class="phase phase-1">Phase 1</span> Quick Wins</h3>
+      <p style="margin-top:8px"><strong>Timeline:</strong> This week<br><strong>Expected impact:</strong> 15-20% cost reduction</p>
+      <p style="margin-top:8px">
+        ✅ Tool result caching (ToolCaching)<br>
+        ✅ Parallel task execution patterns<br>
+        ☐ Error retry with exponential backoff<br>
+        ☐ Simple task routing (scripts vs LLM)
+      </p>
+    </div>
+    <div class="card">
+      <h3><span class="phase phase-2">Phase 2</span> Medium Term</h3>
+      <p style="margin-top:8px"><strong>Timeline:</strong> 2 weeks<br><strong>Expected impact:</strong> 30-40% cost reduction</p>
+      <p style="margin-top:8px">
+        ☐ Auto memory compression (Focus)<br>
+        ☐ Model routing (Haiku/Sonnet/Opus)<br>
+        ☐ Meta-tool compilation (AWO)<br>
+        ☐ Heartbeat optimization
+      </p>
+    </div>
+    <div class="card">
+      <h3><span class="phase phase-3">Phase 3</span> Advanced</h3>
+      <p style="margin-top:8px"><strong>Timeline:</strong> 1 month<br><strong>Expected impact:</strong> 50%+ efficiency gain</p>
+      <p style="margin-top:8px">
+        ☐ Self-reflection loop (VIGIL)<br>
+        ☐ Semantic memory index (xMemory)<br>
+        ☐ Sub-agent specialization<br>
+        ☐ Automatic prompt optimization
+      </p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p><strong>Agentic Sciences</strong> — AI Agent Research · Cornell University</p>
+    <p style="margin-top:6px">
+      <a href="https://agenticsciences.github.io/bio-research/">Computational Biology</a> ·
+      <a href="https://agenticsciences.github.io/stockconnect/">Stock Connect</a> ·
+      <a href="https://agenticsciences.github.io/bondrvstrategy/">Bond RV Strategy</a> ·
+      <a href="https://github.com/AgenticSciences">GitHub</a>
+    </p>
+    <p style="margin-top:8px">Last updated March 27, 2026 · Survey: arXiv, PubMed, industry reports (2024–2026)</p>
+  </div>
+</footer>
+</body>
+</html>
